@@ -23,6 +23,10 @@ import { Library } from '@/pages/Library';
 import { ExamManagement } from '@/pages/ExamManagement';
 import { Timetable } from '@/pages/Timetable';
 import { HR } from '@/pages/HR';
+import AnnualReportGenerator from '@/pages/AnnualReportGenerator';
+import ComplianceCalendar from '@/pages/ComplianceCalendar';
+import { InspectionDocumentPack } from '@/pages/InspectionDocumentPack';
+import ComplianceScore from '@/pages/ComplianceScore';
 import { cn } from '@/lib/utils';
 
 // Protected Route wrapper
@@ -126,6 +130,10 @@ const AppRoutes: React.FC = () => {
           <Route path="/exams" element={<ExamManagement />} />
           <Route path="/timetable" element={<Timetable />} />
           <Route path="/hr" element={<HR />} />
+          <Route path="/annual-report" element={<AnnualReportGenerator />} />
+          <Route path="/compliance-calendar" element={<ComplianceCalendar />} />
+          <Route path="/inspection-pack" element={<InspectionDocumentPack />} />
+          <Route path="/compliance-score" element={<ComplianceScore />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

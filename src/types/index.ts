@@ -1490,3 +1490,422 @@ export interface SchoolEvent {
   createdBy: string;
   createdAt: string;
 }
+
+// ==================== NEW GOVERNMENT REPORTS (v2.0) ====================
+
+// 12. Atal Tinkering Lab (ATL) Report
+export interface AtalTinkeringLabReport {
+  academicYear: string;
+  labId: string;
+  establishmentDate: string;
+  infrastructure: {
+    labArea: number;
+    equipmentCount: number;
+    '3dPrinters': number;
+    'iotKits': number;
+    roboticsKits: number;
+    sensorsAvailable: string[];
+  };
+  mentors: {
+    total: number;
+    internal: number;
+    external: number;
+    trained: number;
+  };
+  studentParticipation: {
+    totalEnrolled: number;
+    activeStudents: number;
+    projectsCompleted: number;
+    innovationsSubmitted: number;
+    atalMarathonsParticipated: number;
+  };
+  activities: {
+    workshopsConducted: number;
+    competitionsHeld: number;
+    industryVisits: number;
+    communityProjects: number;
+  };
+  funding: {
+    totalGrant: number;
+    utilized: number;
+    balance: number;
+    utilizationPercentage: number;
+  };
+  achievements: string[];
+}
+
+// 13. NIPUN Bharat Progress Report
+export interface NIPUNBharatReport {
+  academicYear: string;
+  assessmentPeriod: string;
+  foundationalLiteracy: {
+    totalStudents: number;
+    gradeLevel1: { assessed: number; achieved: number };
+    gradeLevel2: { assessed: number; achieved: number };
+    gradeLevel3: { assessed: number; achieved: number };
+    gradeLevel4: { assessed: number; achieved: number };
+    gradeLevel5: { assessed: number; achieved: number };
+    overallAchievement: number;
+  };
+  foundationalNumeracy: {
+    totalStudents: number;
+    gradeLevel1: { assessed: number; achieved: number };
+    gradeLevel2: { assessed: number; achieved: number };
+    gradeLevel3: { assessed: number; achieved: number };
+    gradeLevel4: { assessed: number; achieved: number };
+    gradeLevel5: { assessed: number; achieved: number };
+    overallAchievement: number;
+  };
+  teachersTrained: {
+    totalTeachers: number;
+    trained: number;
+    flnCertified: number;
+  };
+  learningMaterials: {
+    textbooksAvailable: boolean;
+    supplementaryReaders: number;
+    flnWorkbooks: number;
+    digitalResources: boolean;
+  };
+  remedialSupport: {
+    studentsIdentified: number;
+    receivingSupport: number;
+    progressShown: number;
+  };
+}
+
+// 14. Kasturba Gandhi Balika Vidyalaya (KGBV) Report
+export interface KGBVReport {
+  academicYear: string;
+  hostelId: string;
+  location: {
+    district: string;
+    block: string;
+    village: string;
+  };
+  enrollment: {
+    totalCapacity: number;
+    currentStrength: number;
+    byClass: Record<string, number>;
+    byCategory: {
+      sc: number;
+      st: number;
+      obc: number;
+      minority: number;
+      ews: number;
+    };
+  };
+  infrastructure: {
+    hostelRooms: number;
+    diningHall: boolean;
+    kitchen: boolean;
+    recreationalArea: boolean;
+    computerLab: boolean;
+    library: boolean;
+  };
+  staff: {
+    warden: boolean;
+    cooks: number;
+    security: number;
+    tutors: number;
+    counselor: boolean;
+  };
+  facilities: {
+    medicalCheckups: boolean;
+    counseling: boolean;
+    skillTraining: string[];
+    sportsEquipment: boolean;
+  };
+  fundUtilization: {
+    sanctioned: number;
+    utilized: number;
+    percentage: number;
+  };
+}
+
+// 15. Inclusive Education (CWSN) Report
+export interface InclusiveEducationReport {
+  academicYear: string;
+  totalCWSN: number;
+  byDisabilityType: {
+    visual: number;
+    hearing: number;
+    locomotor: number;
+    intellectual: number;
+    learning: number;
+    multiple: number;
+    other: number;
+  };
+  byClass: Record<string, number>;
+  byGender: {
+    male: number;
+    female: number;
+  };
+  byCategory: {
+    sc: number;
+    st: number;
+    obc: number;
+    general: number;
+    ews: number;
+  };
+  supportServices: {
+    iepPrepared: number;
+    assistiveDevices: number;
+    resourceRoomSessions: number;
+    specialEducators: number;
+    therapists: number;
+  };
+  accessibility: {
+    rampsAvailable: boolean;
+    accessibleToilets: boolean;
+    brailleBooks: number;
+    audioMaterials: boolean;
+    signLanguageSupport: boolean;
+  };
+  integration: {
+    mainstreamedStudents: number;
+    partialIntegration: number;
+    specialClasses: number;
+  };
+  scholarships: {
+    applied: number;
+    approved: number;
+    amountDisbursed: number;
+  };
+}
+
+// 16. Vocational Education & Skill Report
+export interface VocationalEducationReport {
+  academicYear: string;
+  coursesOffered: {
+    courseId: string;
+    name: string;
+    sector: string;
+    level: 'level1' | 'level2' | 'level3' | 'level4';
+    maxStudents: number;
+    enrolledStudents: number;
+    nsqfCompliant: boolean;
+  }[];
+  totalEnrollment: number;
+  byGender: {
+    male: number;
+    female: number;
+  };
+  infrastructure: {
+    labsAvailable: number;
+    equipmentStatus: 'adequate' | 'partial' | 'inadequate';
+    industryPartnerships: number;
+  };
+  trainers: {
+    total: number;
+    certified: number;
+    industryExperienced: number;
+  };
+  assessments: {
+    internalAssessed: number;
+    externalAssessed: number;
+    passed: number;
+    certificationRate: number;
+  };
+  placements: {
+    internshipProvided: number;
+    apprenticeshipEnrolled: number;
+    jobPlacements: number;
+    selfEmployed: number;
+  };
+  funding: {
+    vocationalGrant: number;
+    utilized: number;
+    equipmentGrant: number;
+  };
+}
+
+// 17. Digital India / ICT Infrastructure Report
+export interface DigitalIndiaICTReport {
+  academicYear: string;
+  ictInfrastructure: {
+    computerLab: boolean;
+    totalComputers: number;
+    studentComputerRatio: number;
+    internetConnectivity: boolean;
+    bandwidth: string;
+    wifiEnabled: boolean;
+    smartClassrooms: number;
+  };
+  digitalResources: {
+    digitalBoards: number;
+    projectors: number;
+    printers: number;
+    tabletsForStudents: number;
+    diKshaAccess: boolean;
+    swayamAccess: boolean;
+  };
+  studentDigitalLiteracy: {
+    totalStudents: number;
+    digitallyLiterate: number;
+    percentage: number;
+    byClass: Record<string, number>;
+  };
+  teacherDigitalSkills: {
+    totalTeachers: number;
+    ictTrained: number;
+    usingDigitalTools: number;
+    createdDigitalContent: number;
+  };
+  onlineLearning: {
+    studentsWithDevices: number;
+    studentsWithInternet: number;
+    onlineClassesConducted: number;
+    digitalContentAccessed: number;
+  };
+  maintenance: {
+    annualMaintenanceContract: boolean;
+    localSupportAvailable: boolean;
+    lastUpgradeDate: string;
+  };
+  fundUtilization: {
+    ictGrantReceived: number;
+    utilized: number;
+    pending: number;
+  };
+}
+
+// 18. Swachh Vidyalaya Report
+export interface SwachhVidyalayaReport {
+  academicYear: string;
+  assessmentDate: string;
+  toiletFacilities: {
+    totalToilets: number;
+    functionalToilets: number;
+    boysToilets: number;
+    girlsToilets: number;
+    cwsnFriendly: number;
+    separateForStaff: boolean;
+  };
+  waterSupply: {
+    sourceType: 'tap' | 'handpump' | 'well' | 'tanker' | 'other';
+    drinkingWaterAvailable: boolean;
+    waterQualityTested: boolean;
+    purificationSystem: boolean;
+  };
+  hygienePractices: {
+    handwashingStations: number;
+    soapAvailable: boolean;
+    menstrualHygieneManagement: boolean;
+    incinerators: number;
+    sanitaryPadDispensers: boolean;
+  };
+  maintenance: {
+    dailyCleaning: boolean;
+    maintenanceStaff: number;
+    repairStatus: 'good' | 'fair' | 'poor';
+  };
+  behaviorChange: {
+    hygieneEducationConducted: boolean;
+    studentCouncilActive: boolean;
+    competitionsHeld: number;
+    communityParticipation: boolean;
+  };
+  wasteManagement: {
+    wasteSegregation: boolean;
+    dustbinsAvailable: number;
+    wasteDisposalSystem: string;
+    compostingFacility: boolean;
+  };
+  awards: {
+    swachhVidyalayaPuraskar: boolean;
+    districtRank?: number;
+    stateRank?: number;
+  };
+}
+
+// ==================== COMPLIANCE & CALENDAR TYPES ====================
+
+export interface ComplianceDeadline {
+  id: string;
+  reportType: GovernmentReport['type'];
+  reportName: string;
+  authority: string;
+  dueDate: string;
+  frequency: 'monthly' | 'quarterly' | 'half_yearly' | 'annual';
+  status: 'upcoming' | 'due_soon' | 'overdue' | 'submitted';
+  penaltyAmount?: number;
+  reminderDays: number[];
+  lastReminderSent?: string;
+  description: string;
+}
+
+export interface ComplianceScore {
+  overall: number;
+  grade: 'A+' | 'A' | 'B' | 'C' | 'D';
+  breakdown: {
+    governmentReports: number;
+    auditCompliance: number;
+    gstCompliance: number;
+    teacherCompliance: number;
+    infrastructureCompliance: number;
+  };
+  trend: {
+    month: string;
+    score: number;
+  }[];
+  recommendations: {
+    category: string;
+    issue: string;
+    impact: string;
+    action: string;
+    priority: 'high' | 'medium' | 'low';
+  }[];
+  lastUpdated: string;
+}
+
+export interface InspectionDocumentPack {
+  id: string;
+  name: string;
+  generatedAt: string;
+  generatedBy: string;
+  documents: {
+    category: string;
+    name: string;
+    fileUrl: string;
+    fileSize: number;
+    generatedAt: string;
+  }[];
+  summary: {
+    totalDocuments: number;
+    totalSize: number;
+    categories: string[];
+  };
+}
+
+export interface AnnualReportSection {
+  id: string;
+  title: string;
+  type: 'principal_message' | 'academic_highlights' | 'enrollment_stats' | 'teacher_achievements' | 
+        'infrastructure' | 'government_schemes' | 'financial_summary' | 'future_goals';
+  content?: string;
+  data?: Record<string, unknown>;
+  images?: string[];
+  order: number;
+}
+
+export interface SchoolAnnualReport {
+  id: string;
+  academicYear: string;
+  generatedAt: string;
+  generatedBy: string;
+  status: 'draft' | 'generated' | 'published';
+  sections: AnnualReportSection[];
+  branding: {
+    schoolLogo?: string;
+    coverImage?: string;
+    primaryColor: string;
+    secondaryColor: string;
+  };
+  statistics: {
+    totalStudents: number;
+    totalTeachers: number;
+    passPercentage: number;
+    achievements: string[];
+  };
+}

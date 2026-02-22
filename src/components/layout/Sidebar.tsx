@@ -21,6 +21,10 @@ import {
   GraduationCap,
   CalendarDays,
   Briefcase,
+  FileCheck,
+  Calendar,
+  Package,
+  Shield,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
@@ -42,9 +46,13 @@ const navItems: NavItem[] = [
   { id: 'audit-reports', label: 'Audit Reports', icon: FileSearch, path: '/audit-reports', category: 'Reporting' },
   { id: 'gst-compliance', label: 'GST Compliance', icon: Receipt, path: '/gst-compliance', category: 'Reporting' },
   { id: 'compliance', label: 'Compliance Center', icon: FileText, path: '/compliance', category: 'Reporting' },
+  { id: 'compliance-score', label: 'Compliance Score', icon: Shield, path: '/compliance-score', category: 'Reporting' },
   { id: 'analytics', label: 'AI Analytics', icon: Brain, path: '/analytics', category: 'Reporting' },
   { id: 'custom-reports', label: 'Custom Reports', icon: BarChart3, path: '/custom-reports', category: 'Reporting' },
   { id: 'data-visualization', label: 'Data Visualization', icon: PieChart, path: '/data-visualization', category: 'Reporting' },
+  { id: 'annual-report', label: 'Annual Report', icon: FileCheck, path: '/annual-report', category: 'Reporting' },
+  { id: 'compliance-calendar', label: 'Compliance Calendar', icon: Calendar, path: '/compliance-calendar', category: 'Reporting' },
+  { id: 'inspection-pack', label: 'Inspection Pack', icon: Package, path: '/inspection-pack', category: 'Reporting' },
   
   // Academic Management
   { id: 'students', label: 'Students', icon: Users, path: '/students', category: 'Academic' },

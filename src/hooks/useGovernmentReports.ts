@@ -8,7 +8,14 @@ import type {
   TeacherQualificationReport,
   InfrastructureReport,
   ExaminationReport,
-  FinancialReport
+  FinancialReport,
+  AtalTinkeringLabReport,
+  NIPUNBharatReport,
+  KGBVReport,
+  InclusiveEducationReport,
+  VocationalEducationReport,
+  DigitalIndiaICTReport,
+  SwachhVidyalayaReport
 } from '@/types';
 
 // Mock Mid-Day Meal Report
@@ -343,6 +350,315 @@ const mockFinancialReport: FinancialReport = {
   auditStatus: 'completed'
 };
 
+// Mock ATL Report
+const mockATLReport: AtalTinkeringLabReport = {
+  academicYear: '2025-26',
+  labId: 'ATL-DL-2018-001',
+  establishmentDate: '2018-07-15',
+  infrastructure: {
+    labArea: 1200,
+    equipmentCount: 85,
+    '3dPrinters': 4,
+    'iotKits': 25,
+    roboticsKits: 30,
+    sensorsAvailable: ['Ultrasonic', 'IR', 'Temperature', 'Humidity', 'Motion', 'Gas', 'Sound']
+  },
+  mentors: {
+    total: 6,
+    internal: 4,
+    external: 2,
+    trained: 6
+  },
+  studentParticipation: {
+    totalEnrolled: 180,
+    activeStudents: 165,
+    projectsCompleted: 45,
+    innovationsSubmitted: 12,
+    atalMarathonsParticipated: 3
+  },
+  activities: {
+    workshopsConducted: 24,
+    competitionsHeld: 8,
+    industryVisits: 6,
+    communityProjects: 5
+  },
+  funding: {
+    totalGrant: 2000000,
+    utilized: 1750000,
+    balance: 250000,
+    utilizationPercentage: 87.5
+  },
+  achievements: [
+    'ATL Marathon National Finalist 2024',
+    'Best Innovation Award - State Level',
+    '3 Patents Filed by Student Teams'
+  ]
+};
+
+// Mock NIPUN Bharat Report
+const mockNIPUNReport: NIPUNBharatReport = {
+  academicYear: '2025-26',
+  assessmentPeriod: 'Annual',
+  foundationalLiteracy: {
+    totalStudents: 1280,
+    gradeLevel1: { assessed: 220, achieved: 185 },
+    gradeLevel2: { assessed: 210, achieved: 175 },
+    gradeLevel3: { assessed: 215, achieved: 195 },
+    gradeLevel4: { assessed: 218, achieved: 205 },
+    gradeLevel5: { assessed: 220, achieved: 210 },
+    overallAchievement: 89.5
+  },
+  foundationalNumeracy: {
+    totalStudents: 1280,
+    gradeLevel1: { assessed: 220, achieved: 190 },
+    gradeLevel2: { assessed: 210, achieved: 180 },
+    gradeLevel3: { assessed: 215, achieved: 200 },
+    gradeLevel4: { assessed: 218, achieved: 210 },
+    gradeLevel5: { assessed: 220, achieved: 215 },
+    overallAchievement: 92.3
+  },
+  teachersTrained: {
+    totalTeachers: 45,
+    trained: 42,
+    flnCertified: 38
+  },
+  learningMaterials: {
+    textbooksAvailable: true,
+    supplementaryReaders: 2500,
+    flnWorkbooks: 1800,
+    digitalResources: true
+  },
+  remedialSupport: {
+    studentsIdentified: 85,
+    receivingSupport: 82,
+    progressShown: 78
+  }
+};
+
+// Mock KGBV Report
+const mockKGBVReport: KGBVReport = {
+  academicYear: '2025-26',
+  hostelId: 'KGBV-DL-02',
+  location: {
+    district: 'South Delhi',
+    block: 'Mehrauli',
+    village: 'Chhatarpur'
+  },
+  enrollment: {
+    totalCapacity: 100,
+    currentStrength: 95,
+    byClass: { '6': 20, '7': 18, '8': 22, '9': 20, '10': 15 },
+    byCategory: { sc: 25, st: 15, obc: 35, minority: 12, ews: 8 }
+  },
+  infrastructure: {
+    hostelRooms: 25,
+    diningHall: true,
+    kitchen: true,
+    recreationalArea: true,
+    computerLab: true,
+    library: true
+  },
+  staff: {
+    warden: true,
+    cooks: 3,
+    security: 2,
+    tutors: 5,
+    counselor: true
+  },
+  facilities: {
+    medicalCheckups: true,
+    counseling: true,
+    skillTraining: ['Tailoring', 'Computer Basics', 'Spoken English'],
+    sportsEquipment: true
+  },
+  fundUtilization: {
+    sanctioned: 2500000,
+    utilized: 2300000,
+    percentage: 92
+  }
+};
+
+// Mock Inclusive Education (CWSN) Report
+const mockInclusiveEducationReport: InclusiveEducationReport = {
+  academicYear: '2025-26',
+  totalCWSN: 28,
+  byDisabilityType: {
+    visual: 3,
+    hearing: 4,
+    locomotor: 6,
+    intellectual: 5,
+    learning: 7,
+    multiple: 2,
+    other: 1
+  },
+  byClass: { '1': 2, '2': 3, '3': 2, '4': 3, '5': 2, '6': 3, '7': 2, '8': 3, '9': 2, '10': 2, '11': 2, '12': 2 },
+  byGender: { male: 16, female: 12 },
+  byCategory: { sc: 4, st: 2, obc: 10, general: 8, ews: 4 },
+  supportServices: {
+    iepPrepared: 28,
+    assistiveDevices: 22,
+    resourceRoomSessions: 420,
+    specialEducators: 3,
+    therapists: 2
+  },
+  accessibility: {
+    rampsAvailable: true,
+    accessibleToilets: true,
+    brailleBooks: 25,
+    audioMaterials: true,
+    signLanguageSupport: true
+  },
+  integration: {
+    mainstreamedStudents: 20,
+    partialIntegration: 5,
+    specialClasses: 3
+  },
+  scholarships: {
+    applied: 28,
+    approved: 26,
+    amountDisbursed: 520000
+  }
+};
+
+// Mock Vocational Education Report
+const mockVocationalReport: VocationalEducationReport = {
+  academicYear: '2025-26',
+  coursesOffered: [
+    { courseId: 'VOC001', name: 'Information Technology', sector: 'IT', level: 'level3', maxStudents: 40, enrolledStudents: 38, nsqfCompliant: true },
+    { courseId: 'VOC002', name: 'Healthcare Assistance', sector: 'Healthcare', level: 'level3', maxStudents: 30, enrolledStudents: 28, nsqfCompliant: true },
+    { courseId: 'VOC003', name: 'Retail Management', sector: 'Retail', level: 'level2', maxStudents: 35, enrolledStudents: 32, nsqfCompliant: true },
+    { courseId: 'VOC004', name: 'Automotive Technology', sector: 'Automotive', level: 'level3', maxStudents: 25, enrolledStudents: 24, nsqfCompliant: true }
+  ],
+  totalEnrollment: 122,
+  byGender: { male: 68, female: 54 },
+  infrastructure: {
+    labsAvailable: 4,
+    equipmentStatus: 'adequate',
+    industryPartnerships: 8
+  },
+  trainers: {
+    total: 8,
+    certified: 8,
+    industryExperienced: 6
+  },
+  assessments: {
+    internalAssessed: 122,
+    externalAssessed: 118,
+    passed: 112,
+    certificationRate: 91.8
+  },
+  placements: {
+    internshipProvided: 95,
+    apprenticeshipEnrolled: 45,
+    jobPlacements: 38,
+    selfEmployed: 12
+  },
+  funding: {
+    vocationalGrant: 1500000,
+    utilized: 1350000,
+    equipmentGrant: 800000
+  }
+};
+
+// Mock Digital India / ICT Report
+const mockDigitalIndiaReport: DigitalIndiaICTReport = {
+  academicYear: '2025-26',
+  ictInfrastructure: {
+    computerLab: true,
+    totalComputers: 85,
+    studentComputerRatio: 32,
+    internetConnectivity: true,
+    bandwidth: '100 Mbps',
+    wifiEnabled: true,
+    smartClassrooms: 25
+  },
+  digitalResources: {
+    digitalBoards: 35,
+    projectors: 40,
+    printers: 12,
+    tabletsForStudents: 50,
+    diKshaAccess: true,
+    swayamAccess: true
+  },
+  studentDigitalLiteracy: {
+    totalStudents: 2730,
+    digitallyLiterate: 2580,
+    percentage: 94.5,
+    byClass: { '6': 200, '7': 210, '8': 220, '9': 225, '10': 230, '11': 250, '12': 229 }
+  },
+  teacherDigitalSkills: {
+    totalTeachers: 142,
+    ictTrained: 138,
+    usingDigitalTools: 135,
+    createdDigitalContent: 85
+  },
+  onlineLearning: {
+    studentsWithDevices: 2650,
+    studentsWithInternet: 2480,
+    onlineClassesConducted: 450,
+    digitalContentAccessed: 12500
+  },
+  maintenance: {
+    annualMaintenanceContract: true,
+    localSupportAvailable: true,
+    lastUpgradeDate: '2025-01-15'
+  },
+  fundUtilization: {
+    ictGrantReceived: 2000000,
+    utilized: 1850000,
+    pending: 150000
+  }
+};
+
+// Mock Swachh Vidyalaya Report
+const mockSwachhVidyalayaReport: SwachhVidyalayaReport = {
+  academicYear: '2025-26',
+  assessmentDate: '2026-01-15',
+  toiletFacilities: {
+    totalToilets: 52,
+    functionalToilets: 52,
+    boysToilets: 24,
+    girlsToilets: 28,
+    cwsnFriendly: 4,
+    separateForStaff: true
+  },
+  waterSupply: {
+    sourceType: 'tap',
+    drinkingWaterAvailable: true,
+    waterQualityTested: true,
+    purificationSystem: true
+  },
+  hygienePractices: {
+    handwashingStations: 18,
+    soapAvailable: true,
+    menstrualHygieneManagement: true,
+    incinerators: 3,
+    sanitaryPadDispensers: true
+  },
+  maintenance: {
+    dailyCleaning: true,
+    maintenanceStaff: 4,
+    repairStatus: 'good'
+  },
+  behaviorChange: {
+    hygieneEducationConducted: true,
+    studentCouncilActive: true,
+    competitionsHeld: 6,
+    communityParticipation: true
+  },
+  wasteManagement: {
+    wasteSegregation: true,
+    dustbinsAvailable: 45,
+    wasteDisposalSystem: 'Municipal Collection',
+    compostingFacility: true
+  },
+  awards: {
+    swachhVidyalayaPuraskar: true,
+    districtRank: 2,
+    stateRank: 8
+  }
+};
+
 export function useGovernmentReports() {
   const [reports, setReports] = useState<GovernmentReport[]>([
     {
@@ -493,6 +809,104 @@ export function useGovernmentReports() {
       createdAt: '2025-01-01',
       updatedAt: '2025-01-15',
       data: mockSamagraShikshaReport
+    },
+    // NEW REPORTS FOR v2.0
+    {
+      id: 'rpt_012',
+      type: 'atal',
+      name: 'Atal Tinkering Lab (ATL) Report',
+      description: 'ATL initiative progress and utilization under Atal Innovation Mission',
+      status: 'generated',
+      frequency: 'quarterly',
+      academicYear: '2025-26',
+      dueDate: '2025-03-31',
+      createdAt: '2025-01-01',
+      updatedAt: '2025-01-15',
+      data: mockATLReport
+    },
+    {
+      id: 'rpt_013',
+      type: 'nipun',
+      name: 'NIPUN Bharat Progress Report',
+      description: 'National Initiative for Proficiency in Reading with Understanding and Numeracy',
+      status: 'draft',
+      frequency: 'monthly',
+      academicYear: '2025-26',
+      dueDate: '2025-02-28',
+      createdAt: '2025-01-01',
+      updatedAt: '2025-01-15',
+      data: mockNIPUNReport
+    },
+    {
+      id: 'rpt_014',
+      type: 'kgbv',
+      name: 'Kasturba Gandhi Balika Vidyalaya (KGBV) Report',
+      description: 'Residential school scheme for girls from disadvantaged backgrounds',
+      status: 'submitted',
+      frequency: 'annual',
+      academicYear: '2025-26',
+      dueDate: '2025-04-30',
+      submittedAt: '2025-01-20',
+      submittedBy: 'Admin User',
+      acknowledgementNumber: 'KGBV/DL/2025/008901',
+      createdAt: '2025-01-01',
+      updatedAt: '2025-01-20',
+      data: mockKGBVReport
+    },
+    {
+      id: 'rpt_015',
+      type: 'inclusive',
+      name: 'Inclusive Education (CWSN) Report',
+      description: 'Children with Special Needs - inclusive education implementation report',
+      status: 'generated',
+      frequency: 'annual',
+      academicYear: '2025-26',
+      dueDate: '2025-05-31',
+      createdAt: '2025-01-01',
+      updatedAt: '2025-01-15',
+      data: mockInclusiveEducationReport
+    },
+    {
+      id: 'rpt_016',
+      type: 'vocational',
+      name: 'Vocational Education & Skill Report',
+      description: 'NSQF-compliant vocational education and skill development report',
+      status: 'draft',
+      frequency: 'annual',
+      academicYear: '2025-26',
+      dueDate: '2025-06-30',
+      createdAt: '2025-01-01',
+      updatedAt: '2025-01-15',
+      data: mockVocationalReport
+    },
+    {
+      id: 'rpt_017',
+      type: 'digitalindia',
+      name: 'Digital India / ICT Infrastructure Report',
+      description: 'ICT infrastructure and digital literacy implementation status',
+      status: 'generated',
+      frequency: 'annual',
+      academicYear: '2025-26',
+      dueDate: '2025-07-31',
+      createdAt: '2025-01-01',
+      updatedAt: '2025-01-15',
+      data: mockDigitalIndiaReport
+    },
+    {
+      id: 'rpt_018',
+      type: 'swachh',
+      name: 'Swachh Vidyalaya Report',
+      description: 'Clean school campaign - toilet and hygiene facilities status',
+      status: 'submitted',
+      frequency: 'half_yearly',
+      academicYear: '2025-26',
+      dueDate: '2025-06-30',
+      submittedAt: '2025-01-18',
+      submittedBy: 'Facility Manager',
+      acknowledgementNumber: 'SWACHH/DL/2025/003456',
+      createdAt: '2025-01-01',
+      updatedAt: '2025-01-18',
+      data: mockSwachhVidyalayaReport
     }
   ]);
   const [isLoading, setIsLoading] = useState(false);
