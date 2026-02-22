@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Base colors */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+    --radius: 0.75rem;
+    
+    /* Sidebar colors */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 221 83% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 221 83% 53%;
+
+    /* Semantic status colors - Light backgrounds with dark text */
+    --status-draft-bg: 210 40% 96%;
+    --status-draft-text: 215 16% 47%;
+    --status-draft-border: 214 32% 91%;
+    
+    --status-pending-bg: 48 100% 96%;
+    --status-pending-text: 38 92% 33%;
+    --status-pending-border: 48 96% 89%;
+    
+    --status-progress-bg: 217 91% 95%;
+    --status-progress-text: 221 83% 45%;
+    --status-progress-border: 214 94% 87%;
+    
+    --status-success-bg: 142 76% 92%;
+    --status-success-text: 142 76% 30%;
+    --status-success-border: 142 76% 86%;
+    
+    --status-warning-bg: 48 100% 96%;
+    --status-warning-text: 38 92% 33%;
+    --status-warning-border: 48 96% 89%;
+    
+    --status-error-bg: 0 93% 94%;
+    --status-error-text: 0 72% 41%;
+    --status-error-border: 0 96% 89%;
+    
+    --status-info-bg: 199 89% 92%;
+    --status-info-text: 200 98% 35%;
+    --status-info-border: 199 89% 87%;
+
+    /* Chart/Accent colors for variety */
+    --chart-blue: 221 83% 53%;
+    --chart-emerald: 160 84% 39%;
+    --chart-violet: 262 83% 58%;
+    --chart-amber: 38 92% 50%;
+    --chart-rose: 0 84% 60%;
+    --chart-cyan: 199 89% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Selection */
+::selection {
+  background: rgba(37, 99, 235, 0.2);
+  color: #1e293b;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(37, 99, 235, 0.5);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.5s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Glass effect - updated for light theme */
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button hover glow */
+.btn-glow {
+  transition: all 0.3s ease;
+}
+
+.btn-glow:hover {
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.3);
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Gradient backgrounds */
+.bg-gradient-radial {
+  background: radial-gradient(ellipse at top, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.bg-gradient-subtle {
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #f1f5f9 100%);
+}
+
+/* Consistent Status Badge Styles */
+@layer components {
+  .badge-draft {
+    @apply bg-slate-100 text-slate-700 border-slate-200;
+  }
+  .badge-pending {
+    @apply bg-amber-50 text-amber-700 border-amber-200;
+  }
+  .badge-progress {
+    @apply bg-blue-50 text-blue-700 border-blue-200;
+  }
+  .badge-success {
+    @apply bg-emerald-50 text-emerald-700 border-emerald-200;
+  }
+  .badge-approved {
+    @apply bg-emerald-50 text-emerald-700 border-emerald-200;
+  }
+  .badge-warning {
+    @apply bg-amber-50 text-amber-700 border-amber-200;
+  }
+  .badge-error {
+    @apply bg-red-50 text-red-700 border-red-200;
+  }
+  .badge-rejected {
+    @apply bg-red-50 text-red-700 border-red-200;
+  }
+  .badge-info {
+    @apply bg-sky-50 text-sky-700 border-sky-200;
+  }
+  .badge-submitted {
+    @apply bg-violet-50 text-violet-700 border-violet-200;
+  }
+}
+
+/* Page background consistency */
+@layer components {
+  .page-container {
+    @apply min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50;
+  }
+  .page-header {
+    @apply text-3xl font-bold text-slate-900;
+  }
+  .page-subtitle {
+    @apply text-slate-600 mt-1;
+  }
+  .card-default {
+    @apply bg-white border-slate-200;
+  }
+  .input-default {
+    @apply bg-white border-slate-200 text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-blue-500/20;
+  }
+}
