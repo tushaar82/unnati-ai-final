@@ -19,6 +19,10 @@ import { AuditReports } from '@/pages/AuditReports';
 import { GSTCompliance } from '@/pages/GSTCompliance';
 import { CustomReports } from '@/pages/CustomReports';
 import { DataVisualization } from '@/pages/DataVisualization';
+import { Library } from '@/pages/Library';
+import { ExamManagement } from '@/pages/ExamManagement';
+import { Timetable } from '@/pages/Timetable';
+import { HR } from '@/pages/HR';
 import { cn } from '@/lib/utils';
 
 // Protected Route wrapper
@@ -118,6 +122,10 @@ const AppRoutes: React.FC = () => {
           <Route path="/gst-compliance" element={<GSTCompliance />} />
           <Route path="/custom-reports" element={<CustomReports />} />
           <Route path="/data-visualization" element={<DataVisualization />} />
+          <Route path="/library" element={<Library />} />
+          <Route path="/exams" element={<ExamManagement />} />
+          <Route path="/timetable" element={<Timetable />} />
+          <Route path="/hr" element={<HR />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

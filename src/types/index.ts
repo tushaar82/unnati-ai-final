@@ -1004,3 +1004,489 @@ export interface FinancialReport {
   auditStatus: 'pending' | 'completed' | 'objection';
   auditorRemarks?: string;
 }
+
+// Library Management Types
+export interface LibraryBook {
+  id: string;
+  isbn: string;
+  title: string;
+  author: string;
+  publisher: string;
+  publicationYear: number;
+  category: string;
+  subject: string;
+  language: string;
+  pages: number;
+  price: number;
+  quantity: number;
+  available: number;
+  shelfLocation: string;
+  description?: string;
+  coverImage?: string;
+  status: 'available' | 'issued' | 'reserved' | 'lost' | 'damaged';
+  addedAt: string;
+  updatedAt: string;
+}
+
+export interface LibraryMember {
+  id: string;
+  userId: string;
+  userType: 'student' | 'teacher' | 'staff';
+  name: string;
+  email: string;
+  phone?: string;
+  memberSince: string;
+  expiryDate: string;
+  maxBooks: number;
+  currentIssues: number;
+  totalIssues: number;
+  finesDue: number;
+  status: 'active' | 'suspended' | 'expired';
+}
+
+export interface BookIssue {
+  id: string;
+  bookId: string;
+  memberId: string;
+  issueDate: string;
+  dueDate: string;
+  returnDate?: string;
+  fineAmount: number;
+  finePaid: boolean;
+  status: 'issued' | 'returned' | 'overdue';
+  issuedBy: string;
+  remarks?: string;
+}
+
+// Exam Management Types
+export interface Examination {
+  id: string;
+  name: string;
+  type: 'unit_test' | 'mid_term' | 'final' | 'quiz' | 'practical' | 'oral';
+  academicYear: string;
+  class: string;
+  section?: string;
+  subjects: ExamSubject[];
+  startDate: string;
+  endDate: string;
+  resultPublishDate?: string;
+  status: 'upcoming' | 'ongoing' | 'completed' | 'result_published';
+  createdAt: string;
+}
+
+export interface ExamSubject {
+  subjectId: string;
+  subjectName: string;
+  examDate: string;
+  startTime: string;
+  endTime: string;
+  maxMarks: number;
+  passingMarks: number;
+  examHall?: string;
+  invigilator?: string;
+}
+
+export interface ExamResult {
+  id: string;
+  examId: string;
+  studentId: string;
+  subjectResults: SubjectResult[];
+  totalMarks: number;
+  maxTotalMarks: number;
+  percentage: number;
+  grade: string;
+  rank?: number;
+  result: 'pass' | 'fail' | 'compartment';
+  remarks?: string;
+  publishedAt?: string;
+}
+
+export interface SubjectResult {
+  subjectId: string;
+  subjectName: string;
+  theoryMarks: number;
+  practicalMarks?: number;
+  totalMarks: number;
+  grade: string;
+  isPass: boolean;
+}
+
+// Timetable Types
+export interface Timetable {
+  id: string;
+  academicYear: string;
+  class: string;
+  section: string;
+  effectiveFrom: string;
+  effectiveTo: string;
+  periods: Period[];
+  workingDays: string[];
+  status: 'draft' | 'active' | 'archived';
+  createdAt: string;
+}
+
+export interface Period {
+  id: string;
+  day: string;
+  periodNumber: number;
+  startTime: string;
+  endTime: string;
+  subjectId: string;
+  subjectName: string;
+  teacherId: string;
+  teacherName: string;
+  roomNumber?: string;
+  isBreak?: boolean;
+  breakType?: 'short' | 'lunch';
+}
+
+// Transport Management Types
+export interface TransportRoute {
+  id: string;
+  routeName: string;
+  routeNumber: string;
+  startPoint: string;
+  endPoint: string;
+  totalDistance: number;
+  stops: RouteStop[];
+  monthlyFee: number;
+  status: 'active' | 'inactive';
+}
+
+export interface RouteStop {
+  id: string;
+  stopName: string;
+  stopOrder: number;
+  arrivalTime: string;
+  departureTime: string;
+}
+
+export interface Vehicle {
+  id: string;
+  vehicleNumber: string;
+  vehicleType: 'bus' | 'van' | 'car';
+  capacity: number;
+  model: string;
+  registrationDate: string;
+  insuranceExpiry: string;
+  fitnessExpiry: string;
+  assignedRoute?: string;
+  driverName?: string;
+  driverContact?: string;
+  status: 'active' | 'maintenance' | 'retired';
+}
+
+export interface TransportAllocation {
+  id: string;
+  studentId: string;
+  studentName: string;
+  class: string;
+  routeId: string;
+  pickupStop: string;
+  dropStop: string;
+  monthlyFee: number;
+  effectiveDate: string;
+  status: 'active' | 'inactive';
+}
+
+// HR & Payroll Types
+export interface Employee {
+  id: string;
+  employeeId: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  dateOfBirth: string;
+  gender: 'male' | 'female' | 'other';
+  department: string;
+  designation: string;
+  qualification: string;
+  joiningDate: string;
+  employmentType: 'full_time' | 'part_time' | 'contract';
+  basicSalary: number;
+  address: Address;
+  emergencyContact: {
+    name: string;
+    relation: string;
+    phone: string;
+  };
+  documents: Document[];
+  status: 'active' | 'inactive' | 'on_leave' | 'terminated';
+  createdAt: string;
+}
+
+export interface AttendanceRecord {
+  id: string;
+  employeeId: string;
+  date: string;
+  status: 'present' | 'absent' | 'half_day' | 'leave' | 'holiday';
+  checkIn?: string;
+  checkOut?: string;
+  workHours?: number;
+  remarks?: string;
+}
+
+export interface PayrollRecord {
+  id: string;
+  employeeId: string;
+  month: string;
+  year: number;
+  basicSalary: number;
+  allowances: {
+    hra: number;
+    da: number;
+    ta: number;
+    medical: number;
+    other: number;
+  };
+  deductions: {
+    pf: number;
+    tds: number;
+    esi?: number;
+    loan?: number;
+    other: number;
+  };
+  grossSalary: number;
+  netSalary: number;
+  paymentStatus: 'pending' | 'processed' | 'paid';
+  paymentDate?: string;
+  paymentMode?: 'bank_transfer' | 'cash' | 'cheque';
+}
+
+export interface LeaveApplication {
+  id: string;
+  employeeId: string;
+  leaveType: 'casual' | 'sick' | 'earned' | 'maternity' | 'paternity' | 'unpaid';
+  startDate: string;
+  endDate: string;
+  totalDays: number;
+  reason: string;
+  status: 'pending' | 'approved' | 'rejected';
+  appliedAt: string;
+  approvedBy?: string;
+  approvedAt?: string;
+  remarks?: string;
+}
+
+// Notice Board Types
+export interface Notice {
+  id: string;
+  title: string;
+  content: string;
+  category: 'general' | 'academic' | 'exam' | 'event' | 'holiday' | 'urgent';
+  priority: 'low' | 'medium' | 'high';
+  targetAudience: ('all' | 'students' | 'teachers' | 'parents' | 'staff')[];
+  attachments?: string[];
+  publishedBy: string;
+  publishedAt: string;
+  expiryDate?: string;
+  isPinned: boolean;
+  views: number;
+  status: 'draft' | 'published' | 'archived';
+}
+
+// Parent Portal Types
+export interface ParentProfile {
+  id: string;
+  userId: string;
+  name: string;
+  email: string;
+  phone: string;
+  occupation?: string;
+  address: Address;
+  children: ParentChild[];
+  notificationPreferences: {
+    email: boolean;
+    sms: boolean;
+    push: boolean;
+  };
+}
+
+export interface ParentChild {
+  studentId: string;
+  name: string;
+  class: string;
+  rollNumber: string;
+  relation: 'father' | 'mother' | 'guardian';
+}
+
+export interface TeacherRemark {
+  id: string;
+  studentId: string;
+  teacherId: string;
+  teacherName: string;
+  remarkType: 'academic' | 'behavioral' | 'attendance' | 'general';
+  remark: string;
+  date: string;
+  isVisibleToParent: boolean;
+}
+
+// Advanced Reporting Types
+export interface ReportTemplate {
+  id: string;
+  name: string;
+  description?: string;
+  category: 'academic' | 'financial' | 'attendance' | 'admission' | 'custom';
+  query: string;
+  parameters: ReportParameter[];
+  columns: ReportColumn[];
+  filters?: ReportFilter[];
+  createdBy: string;
+  createdAt: string;
+  lastRun?: string;
+}
+
+export interface ReportParameter {
+  name: string;
+  type: 'string' | 'number' | 'date' | 'boolean' | 'select';
+  label: string;
+  required: boolean;
+  defaultValue?: string;
+  options?: string[];
+}
+
+export interface ReportColumn {
+  key: string;
+  label: string;
+  type: 'text' | 'number' | 'date' | 'currency' | 'percentage';
+  format?: string;
+  sortable: boolean;
+  visible: boolean;
+}
+
+export interface ReportFilter {
+  field: string;
+  operator: 'equals' | 'contains' | 'greater_than' | 'less_than' | 'between' | 'in';
+  value: string | number | string[];
+}
+
+export interface ScheduledReport {
+  id: string;
+  templateId: string;
+  name: string;
+  frequency: 'daily' | 'weekly' | 'monthly' | 'quarterly';
+  dayOfWeek?: number;
+  dayOfMonth?: number;
+  recipients: string[];
+  format: 'pdf' | 'excel' | 'csv';
+  lastSent?: string;
+  nextRun: string;
+  isActive: boolean;
+}
+
+// Analytics Dashboard Types
+export interface AcademicAnalytics {
+  overallPassPercentage: number;
+  classWisePerformance: {
+    class: string;
+    passPercentage: number;
+    avgPercentage: number;
+    totalStudents: number;
+  }[];
+  subjectWisePerformance: {
+    subject: string;
+    avgMarks: number;
+    highestMarks: number;
+    lowestMarks: number;
+  }[];
+  trendAnalysis: {
+    month: string;
+    avgAttendance: number;
+    avgPerformance: number;
+  }[];
+}
+
+export interface FinancialAnalytics {
+  monthlyRevenue: {
+    month: string;
+    feeCollection: number;
+    otherIncome: number;
+    total: number;
+  }[];
+  expenseBreakdown: {
+    category: string;
+    amount: number;
+    percentage: number;
+  }[];
+  feeCollectionRate: number;
+  outstandingDues: {
+    total: number;
+    count: number;
+    aging: {
+      '0-30': number;
+      '31-60': number;
+      '61-90': number;
+      '90+': number;
+    };
+  };
+}
+
+export interface AttendanceAnalytics {
+  overallAttendance: number;
+  classWiseAttendance: {
+    class: string;
+    attendance: number;
+    present: number;
+    absent: number;
+  }[];
+  monthlyTrend: {
+    month: string;
+    attendance: number;
+  }[];
+  frequentAbsentees: {
+    studentId: string;
+    name: string;
+    class: string;
+    absentDays: number;
+  }[];
+}
+
+// Inventory Management Types
+export interface InventoryItem {
+  id: string;
+  itemCode: string;
+  name: string;
+  category: string;
+  subCategory?: string;
+  description?: string;
+  unit: string;
+  quantity: number;
+  reorderLevel: number;
+  unitPrice: number;
+  supplier?: string;
+  location?: string;
+  status: 'in_stock' | 'low_stock' | 'out_of_stock';
+  lastUpdated: string;
+}
+
+export interface InventoryTransaction {
+  id: string;
+  itemId: string;
+  type: 'in' | 'out';
+  quantity: number;
+  date: string;
+  reference?: string;
+  issuedTo?: string;
+  issuedBy?: string;
+  remarks?: string;
+}
+
+// Event Management Types
+export interface SchoolEvent {
+  id: string;
+  title: string;
+  description?: string;
+  type: 'academic' | 'cultural' | 'sports' | 'holiday' | 'exam' | 'other';
+  startDate: string;
+  endDate: string;
+  startTime?: string;
+  endTime?: string;
+  venue?: string;
+  organizer?: string;
+  targetAudience: ('all' | 'students' | 'teachers' | 'parents')[];
+  attachments?: string[];
+  status: 'upcoming' | 'ongoing' | 'completed' | 'cancelled';
+  createdBy: string;
+  createdAt: string;
+}

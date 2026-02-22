@@ -17,6 +17,10 @@ import {
   Zap,
   BarChart3,
   PieChart,
+  Library,
+  GraduationCap,
+  CalendarDays,
+  Briefcase,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
@@ -42,14 +46,18 @@ const navItems: NavItem[] = [
   { id: 'custom-reports', label: 'Custom Reports', icon: BarChart3, path: '/custom-reports', category: 'Reporting' },
   { id: 'data-visualization', label: 'Data Visualization', icon: PieChart, path: '/data-visualization', category: 'Reporting' },
   
-  // Student Management
-  { id: 'students', label: 'Students', icon: Users, path: '/students', category: 'Management' },
-  { id: 'apaar', label: 'APAAR ID Registry', icon: IdCard, path: '/apaar', badge: 745, category: 'Management' },
-  { id: 'credits', label: 'NCrF Credits', icon: Award, path: '/credits', category: 'Management' },
+  // Academic Management
+  { id: 'students', label: 'Students', icon: Users, path: '/students', category: 'Academic' },
+  { id: 'exams', label: 'Examination', icon: GraduationCap, path: '/exams', category: 'Academic' },
+  { id: 'timetable', label: 'Timetable', icon: CalendarDays, path: '/timetable', category: 'Academic' },
+  { id: 'library', label: 'Library', icon: Library, path: '/library', category: 'Academic' },
+  { id: 'apaar', label: 'APAAR ID Registry', icon: IdCard, path: '/apaar', badge: 745, category: 'Academic' },
+  { id: 'credits', label: 'NCrF Credits', icon: Award, path: '/credits', category: 'Academic' },
   
-  // Settings
-  { id: 'users', label: 'User Management', icon: Users, path: '/users', category: 'Settings' },
-  { id: 'settings', label: 'Settings', icon: Settings, path: '/settings', category: 'Settings' },
+  // Administration
+  { id: 'hr', label: 'HR & Payroll', icon: Briefcase, path: '/hr', category: 'Administration' },
+  { id: 'users', label: 'User Management', icon: Users, path: '/users', category: 'Administration' },
+  { id: 'settings', label: 'Settings', icon: Settings, path: '/settings', category: 'Administration' },
 ];
 
 const groupedNavItems = navItems.reduce((acc, item) => {
